@@ -1,0 +1,9 @@
+cau_hinh,ngon_ngu,model,backend,im_lang_ms,hien_dan_ms,doan_toi_da_ms,so_doan,doan_ngan_duoi_1s,tre_chu_dau_tb_ms,tre_cau_tb_ms,tre_cau_p90_ms,ti_le_ban,cpu_khi_chay_pct,gpu_khi_chay_pct,cer,ngon_ngu_doan_sai,thoi_gian_chay_s
+M3A,en,sense-app,cpu-sherpa,500,0,-6000,13,0,5811,1237,2639,0.03,26,0,0.0119,0,2
+M3A,ja,sense-app,cpu-sherpa,500,0,-6000,17,1,2198,632,1016,0.02,25,0,0.1284,0,1
+M3A,ko,sense-app,cpu-sherpa,500,0,-6000,17,0,2187,580,601,0.02,25,0,0.2148,0,1
+M3A,zh,sense-app,cpu-sherpa,500,0,-6000,19,2,3691,1008,2574,0.03,25,0,0.0710,0,2
+M3P,en,sense-app,cpu-sherpa,500,1000,-6000,13,0,1325,1247,2636,0.14,25,0,0.0119,0,8
+M3P,ja,sense-app,cpu-sherpa,500,1000,-6000,17,1,667,640,1026,0.05,25,0,0.1284,0,3
+M3P,ko,sense-app,cpu-sherpa,500,1000,-6000,17,0,628,596,635,0.05,25,0,0.2148,0,3
+M3P,zh,sense-app,cpu-sherpa,500,1000,-6000,19,2,999,1033,2588,0.13,25,0,0.0710,0,8

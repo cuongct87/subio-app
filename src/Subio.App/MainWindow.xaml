@@ -1,0 +1,190 @@
+﻿<Window x:Class="Subio.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Subio – Vietsub &amp; dịch trực tiếp" Height="660" Width="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Yu Gothic UI, Malgun Gothic, Microsoft YaHei UI" FontSize="14">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Margin="0,0,0,10">
+            Bước 1: mở video (YouTube trên Chrome, VLC…) cho chạy có tiếng.<LineBreak />
+            Bước 2: chọn ngôn ngữ của video, kiểu phụ đề và app trong danh sách, bấm <Bold>Bắt đầu</Bold>.<LineBreak />
+            Phím tắt: <Bold>Ctrl+Alt+M</Bold> đổi kiểu phụ đề · <Bold>Ctrl+Alt+L</Bold> mở / khóa vị trí phụ đề để kéo.
+        </TextBlock>
+
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Ngôn ngữ nguồn:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox Grid.Column="1" x:Name="LanguageBox" DisplayMemberPath="DisplayName"
+                      SelectionChanged="OnLanguageChanged"
+                      ToolTip="Chọn sẵn tiếng Nhật / Trung / Hàn / Anh sẽ truyền thẳng xuống máy nghe (ít nhận nhầm hơn Tự động)." />
+            <TextBlock Grid.Column="2" Text="Phụ đề hiện bằng:" VerticalAlignment="Center" Margin="12,0,8,0"
+                       FontWeight="SemiBold" />
+            <ComboBox Grid.Column="3" x:Name="ModeBox" Width="130" SelectionChanged="OnModeChanged"
+                      ToolTip="Đổi được cả khi đang nghe (Ctrl+Alt+M)">
+                <ComboBoxItem Content="Tiếng Việt" Tag="Vietnamese" />
+                <ComboBoxItem Content="Tiếng gốc" Tag="Original" />
+                <ComboBoxItem Content="Song ngữ" Tag="Bilingual" />
+            </ComboBox>
+            <TextBlock Grid.Column="4" x:Name="ScriptLabel" Text="Kiểu chữ:" VerticalAlignment="Center"
+                       Margin="12,0,8,0" Visibility="Collapsed" />
+            <ComboBox Grid.Column="5" x:Name="ScriptBox" Width="100" Visibility="Collapsed"
+                      SelectionChanged="OnScriptChanged">
+                <ComboBoxItem Content="Giản thể" Tag="Simplified" />
+                <ComboBoxItem Content="Phồn thể" Tag="Traditional" />
+            </ComboBox>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <!-- Việc 07 (founder): dán khóa là chạy. Chỉ 1 ô khóa + nút Lưu; model và tùy chọn kỹ thuật nằm ở mục Nâng cao. -->
+            <TextBlock Grid.Column="0" Text="Khóa Gemini:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Grid Grid.Column="1">
+                <PasswordBox x:Name="KeyBox" VerticalContentAlignment="Center"
+                             GotKeyboardFocus="OnKeyBoxFocusChanged" LostKeyboardFocus="OnKeyBoxFocusChanged" PasswordChanged="OnKeyBoxPasswordChanged"
+                             ToolTip="Dán khóa Gemini của bạn. Khóa được mã hóa bằng Windows và chỉ lưu trên máy này." />
+                <!-- Việc 10 mục 5: đã có khóa thì hiện dạng che bớt (sk-4d…U8uB (đã lưu – ShopAIKey)); bấm vào ô để dán khóa mới. -->
+                <TextBlock x:Name="KeyMask" IsHitTestVisible="False" VerticalAlignment="Center" Margin="6,0,6,0"
+                           Foreground="DimGray" TextTrimming="CharacterEllipsis" />
+            </Grid>
+            <Button Grid.Column="2" x:Name="SaveKeyButton" Content="Lưu" Padding="16,2" Margin="8,0,0,0" Click="OnSaveKey" />
+            <Button Grid.Column="3" x:Name="GetKeyButton" Content="Lấy khóa miễn phí" Padding="10,2" Margin="6,0,0,0" Click="OnGetKey" />
+            <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="6" Orientation="Vertical" Margin="0,4,0,0">
+                <TextBlock x:Name="KeyStatus" TextWrapping="Wrap" Foreground="DimGray" FontSize="12" />
+                <!-- Việc 08: khóa sai / hết tiền / hết lượt → gợi ý một shop quen để mua khóa khác (chỉ mở trang shop). -->
+                <Button x:Name="BuyButton" Visibility="Collapsed" HorizontalAlignment="Left" Padding="10,2" Margin="0,4,0,0"
+                        Click="OnBuyKey" ToolTip="Mở trang của shop trong trình duyệt. Subio không bán khóa và không nhận tiền." />
+            </StackPanel>
+        </Grid>
+
+        <ListBox Grid.Row="3" x:Name="AppList" SelectionChanged="OnSelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="2,4">
+                        <Image Source="{Binding Icon}" Width="32" Height="32" Margin="0,0,10,0" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Detail}" Foreground="Gray" FontSize="12" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <WrapPanel Grid.Row="4" Margin="0,10,0,0">
+            <!-- Việc 11: chế độ tự động, dễ thấy trên màn hình chính. -->
+            <CheckBox x:Name="AutoBox" Content="Tự động (mở video là phụ đề tự hiện)" VerticalAlignment="Center" Margin="0,0,14,0"
+                      FontWeight="SemiBold" Checked="OnAutoChanged" Unchecked="OnAutoChanged"
+                      ToolTip="Subio tự nghe app đang phát tiếng nói, tự hiện / ẩn phụ đề. Ctrl+Alt+S để bật / tắt nhanh." />
+            <Button x:Name="RefreshButton" Content="Làm mới danh sách" Padding="12,6" Click="OnRefresh" />
+            <Button x:Name="StartButton" Content="Bắt đầu" Padding="20,6" Margin="10,0,0,0" IsEnabled="False" Click="OnStart" />
+            <Button x:Name="StopButton" Content="Dừng" Padding="20,6" Margin="10,0,0,0" IsEnabled="False" Click="OnStop" />
+            <Button x:Name="MemoryButton" Content="Phụ đề đã lưu" Padding="12,6" Margin="10,0,0,0" Click="OnOpenMemory" />
+            <Button x:Name="AboutButton" Content="Giới thiệu" Padding="12,6" Margin="10,0,0,0" Click="OnAbout" />
+        </WrapPanel>
+
+        <StackPanel Grid.Row="5" Margin="0,10,0,0">
+            <Expander x:Name="AdvancedBox" Header="Nâng cao" IsExpanded="False" Margin="0,0,0,8">
+                <WrapPanel Margin="8,6,0,0">
+                    <TextBlock Text="Khóa của:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="ProviderBox" Width="170" SelectionChanged="OnProviderChanged" Margin="0,0,8,0"
+                              ToolTip="Tự nhận: app tự biết khóa của Google hay khóa mua ở shop. Chọn tay nếu cần." />
+                    <TextBlock x:Name="ProviderInfo" VerticalAlignment="Center" Foreground="DimGray" FontSize="12" Margin="0,0,12,0" />
+                    <TextBlock Text="Model dịch:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="ModelBox" Width="230" SelectionChanged="OnModelChanged"
+                              ToolTip="Tự động: app tự chọn model Gemini còn dùng được và tự đổi khi gặp lỗi." />
+                    <CheckBox x:Name="EarlyBox" Content="Dịch sớm" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnEarlyChanged" Unchecked="OnEarlyChanged"
+                              ToolTip="Dịch luôn câu đang nói để tiếng Việt hiện sớm hơn (tốn thêm lượt gọi). Mặc định: bật với khóa shop, tắt với khóa Google miễn phí." />
+                    <CheckBox x:Name="LocalBox" Content="Dịch trên máy" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnLocalChanged" Unchecked="OnLocalChanged"
+                              ToolTip="04B: thử model NLLB-200 chạy trên máy trước (không tốn khóa API), lỗi thì tự về Gemini. Cần đã cài model qua tools\dich-tren-may\chuan-bi.ps1. Chất lượng đang đánh giá — chỉ bật cho dùng cá nhân." />
+                    <CheckBox x:Name="OfflineBox" Content="Chỉ dịch trên máy (không gọi API)" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnOfflineChanged" Unchecked="OnOfflineChanged"
+                              ToolTip="04B/GPT: chế độ offline tuyệt đối — chỉ dùng model trên máy, KHÔNG gọi Gemini kể cả dịch sớm hay khi model lỗi. Cần 'Dịch trên máy' đã cài model; thiếu model thì chỉ hiện chữ gốc." />
+                    <Button x:Name="DeleteKeyButton" Content="Xóa khóa" Padding="10,2" Margin="12,0,0,0" Click="OnDeleteKey" />
+                    <Button x:Name="LogButton" Content="Mở thư mục log" Padding="10,2" Margin="8,0,0,0" Click="OnOpenLogs" />
+                    <!-- Việc 17: kiểu chữ phụ đề, áp dụng ngay. Mặc định chữ vàng viền đen, cỡ nhỏ (đọc rõ trên cả nền sáng lẫn tối, không nền mờ). -->
+                    <TextBlock Text="Kiểu chữ:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                    <ComboBox x:Name="LookStyleBox" Width="130" SelectionChanged="OnLookChanged"
+                              ToolTip="Mặc định: Chữ viền đen (đọc rõ trên cả nền sáng lẫn nền tối, không có nền mờ).">
+                        <ComboBoxItem Content="Chữ trơn" Tag="Plain" />
+                        <ComboBoxItem Content="Chữ viền đen" Tag="Outline" />
+                        <ComboBoxItem Content="Nền mờ" Tag="Dim" />
+                        <ComboBoxItem Content="Nền đen" Tag="Black" />
+                    </ComboBox>
+                    <TextBlock Text="Màu:" VerticalAlignment="Center" Margin="8,0,6,0" />
+                    <ComboBox x:Name="LookColorBox" Width="90" SelectionChanged="OnLookChanged"
+                              ToolTip="Mặc định: Vàng (đi kèm Chữ viền đen, không nhảy màu). Tự động: đổi theo độ sáng nền.">
+                        <ComboBoxItem Content="Tự động" Tag="Auto" />
+                        <ComboBoxItem Content="Trắng" Tag="White" />
+                        <ComboBoxItem Content="Vàng" Tag="Yellow" />
+                    </ComboBox>
+                    <TextBlock Text="Cỡ chữ:" VerticalAlignment="Center" Margin="8,0,6,0" />
+                    <ComboBox x:Name="LookSizeBox" Width="70" SelectionChanged="OnLookChanged">
+                        <ComboBoxItem Content="Nhỏ" Tag="Small" />
+                        <ComboBoxItem Content="Vừa" Tag="Medium" />
+                        <ComboBoxItem Content="Lớn" Tag="Large" />
+                    </ComboBox>
+                    <CheckBox x:Name="ScriptFollowBox" Content="Xem lại: hiện đúng lúc nói" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnScriptFollowChanged" Unchecked="OnScriptFollowChanged"
+                              ToolTip="Xem lại video đã xem: phụ đề đã lưu hiện ngay khi người bắt đầu nói, không chờ, không tốn lượt dịch." />
+                    <CheckBox x:Name="KeepSlowBox" Content="Không bỏ câu khi chậm (gộp câu &amp; báo độ trễ)" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnKeepSlowChanged" Unchecked="OnKeepSlowChanged"
+                              ToolTip="Việc 16 (lỗi 1): khi xem lâu hoặc mạng chậm, không vứt câu sau 15–20 s mà gộp câu dịch chậm hơn và hiện 'Đang chậm N giây'. Tắt để về hành vi 30/11." />
+                    <CheckBox x:Name="SmartViGateBox" Content="Cổng tiếng Việt thông minh (không khóa Nhật/Trung/Hàn)" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnSmartViGateChanged" Unchecked="OnSmartViGateChanged"
+                              ToolTip="Việc 16 (lỗi 2): không khóa cổng video tiếng Việt khi thấy kana/chữ Hán hoặc máy nghe nhận ja/zh/ko; cổng tự mở lại sau 45 s; chọn sẵn ngôn ngữ nguồn thì không bị khóa. Tắt để về 30/11." />
+                    <CheckBox x:Name="FastSeekBox" Content="Tua / đổi video: xóa hàng đợi cũ ngay" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnFastSeekChanged" Unchecked="OnFastSeekChanged"
+                              ToolTip="Việc 16 (lỗi 3): khi phát hiện tua phim (SMTC) hoặc đổi video, xóa hàng đợi/ngữ cảnh cũ ngay và giữ nguyên model nghe. Tắt để về 30/11." />
+                    <TextBlock Text="Độ nhạy nghe (VAD):" VerticalAlignment="Center" Margin="12,0,6,0" />
+                    <ComboBox x:Name="VadSensitivityBox" Width="220" DisplayMemberPath="DisplayName"
+                              SelectionChanged="OnVadSensitivityChanged"
+                              ToolTip="Việc 16 (lỗi 4): giọng nhỏ, thều thào hoặc 2–3 người nói thì thử chuyển sang Nhạy (0,15) hoặc Rất nhạy (0,10). Mặc định giữ như 30/11. Áp dụng từ lần nghe sau." />
+                    <CheckBox x:Name="MergeFragmentsBox" Content="Ghép câu vụn ngắn trước khi dịch" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnMergeFragmentsChanged" Unchecked="OnMergeFragmentsChanged"
+                              ToolTip="Việc 16 (lỗi 4): gom các mẩu thoại ngắn bị cắt vụn (dưới 8 chữ Nhật/Trung/Hàn hoặc dưới 5 từ Anh) trước khi gửi dịch. Mặc định tắt (như 30/11)." />
+                    <CheckBox x:Name="FullscreenTopmostBox" Content="Giữ phụ đề nổi trên toàn màn hình" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnFullscreenTopmostChanged" Unchecked="OnFullscreenTopmostChanged"
+                              ToolTip="Việc 16 (lỗi 5): tìm đúng cửa sổ Media Player và ép đẩy phụ đề nổi lên trên video toàn màn hình. Nếu trình phát dùng Exclusive Fullscreen / MPO vẫn che chữ, hãy xem ở chế độ Rạp hát + F11 hoặc tắt tăng tốc phần cứng trình duyệt. Tắt để về 30/11." />
+                    <CheckBox x:Name="StartupBox" Content="Mở cùng Windows" VerticalAlignment="Center" Margin="12,0,0,0"
+                              Checked="OnStartupChanged" Unchecked="OnStartupChanged"
+                              ToolTip="Subio chạy nền ở góc phải thanh taskbar ngay khi bật máy." />
+                    <Button x:Name="ResetPlacementButton" Content="Đặt lại vị trí phụ đề" Padding="10,2" Margin="8,0,0,0" Click="OnResetPlacement"
+                            ToolTip="Quên vị trí đã kéo cho từng app, về giữa sát đáy cửa sổ video." />
+                </WrapPanel>
+            </Expander>
+            <TextBlock x:Name="BackendText" TextWrapping="Wrap" FontWeight="SemiBold"
+                       Text="Model nghe: chưa nạp (Nhật / Trung / Anh / Hàn dùng SenseVoice, tiếng khác dùng Whisper)." />
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Text="Sẵn sàng." Margin="0,4,0,0" />
+            <TextBlock x:Name="LatencyText" TextWrapping="Wrap" Foreground="DimGray" Margin="0,4,0,0" />
+        </StackPanel>
+    </Grid>
+</Window>

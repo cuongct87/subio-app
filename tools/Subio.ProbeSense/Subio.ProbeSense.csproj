@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Mốc 2, phép thử G: công cụ đo như Subio.Probe nhưng có thêm SenseVoice (sherpa-onnx).
+    Tách project riêng để không đổi Subio.Probe và không đưa sherpa-onnx vào app.
+    Dùng chung mã nguồn của Subio.Probe (Program, Bench, TestSet).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <DefineConstants>$(DefineConstants);SENSE</DefineConstants>
+    <AssemblyName>Subio.ProbeSense</AssemblyName>
+    <RootNamespace>Subio.ProbeSense</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Subio.Probe\Program.cs" Link="Program.cs" />
+    <Compile Include="..\Subio.Probe\Bench.cs" Link="Bench.cs" />
+    <Compile Include="..\Subio.Probe\TestSet.cs" Link="TestSet.cs" />
+    <Compile Include="..\Subio.Probe\Live.cs" Link="Live.cs" />
+    <Compile Include="..\Subio.Probe\GeminiTests.cs" Link="GeminiTests.cs" />
+    <Compile Include="..\Subio.Probe\KeyShopTests.cs" Link="KeyShopTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Subio.Core\Subio.Core.csproj" />
+    <ProjectReference Include="..\..\src\Subio.Windows\Subio.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Apache-2.0. -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.2" />
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>

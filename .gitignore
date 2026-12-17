@@ -1,0 +1,20 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+publish/
+# Ban dung thu (tools/dong-goi.ps1) - zip dua len GitHub Releases, khong dua vao Git
+artifacts/
+# Model AI (app tự tải lần đầu)
+models/
+*.bin
+*.onnx
+*.gguf
+# Log và khóa
+logs/
+*.log
+.env
+appsettings.*.local.json

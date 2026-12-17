@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tầng Windows: bắt tiếng WASAPI Process Loopback và liệt kê phiên âm thanh (COM). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Subio.Core\Subio.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mã hóa khóa Gemini bằng Windows DPAPI (MIT, của Microsoft). -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

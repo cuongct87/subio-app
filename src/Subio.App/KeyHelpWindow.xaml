@@ -1,0 +1,70 @@
+<Window x:Class="Subio.App.KeyHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lấy khóa Gemini miễn phí" Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <!-- Hình đơn giản: vòng tròn đánh số cho từng bước (không chụp giao diện Google). -->
+        <Style x:Key="StepNumber" TargetType="Border">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="CornerRadius" Value="17" />
+            <Setter Property="Background" Value="#FF1A73E8" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,2,12,0" />
+        </Style>
+        <Style x:Key="StepText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock Text="3 bước, khoảng 1 phút. Miễn phí, không cần thẻ." FontSize="16" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+        <DockPanel Margin="0,0,0,12">
+            <Border Style="{StaticResource StepNumber}">
+                <TextBlock Text="1" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Style="{StaticResource StepText}">
+                Bấm <Bold>Mở trang tạo khóa</Bold> bên dưới. Trình duyệt mở trang <Italic>Google AI Studio – API keys</Italic>.
+                Đăng nhập bằng tài khoản Google (Gmail) của bạn nếu được hỏi.
+            </TextBlock>
+        </DockPanel>
+
+        <DockPanel Margin="0,0,0,12">
+            <Border Style="{StaticResource StepNumber}">
+                <TextBlock Text="2" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Style="{StaticResource StepText}">
+                Bấm nút <Bold>Create API key</Bold> (Tạo khóa API). Nếu được hỏi chọn dự án, chọn dự án có sẵn hoặc để Google tự tạo.
+                Một khóa dài bắt đầu bằng <Bold>AIza…</Bold> hiện ra: bấm biểu tượng <Bold>sao chép</Bold> cạnh khóa.
+            </TextBlock>
+        </DockPanel>
+
+        <DockPanel Margin="0,0,0,12">
+            <Border Style="{StaticResource StepNumber}">
+                <TextBlock Text="3" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Style="{StaticResource StepText}">
+                Quay lại Subio, bấm vào ô <Bold>Khóa Gemini</Bold>, nhấn <Bold>Ctrl + V</Bold> để dán, rồi bấm <Bold>Lưu</Bold>.
+                Thấy dòng <Run Foreground="ForestGreen" FontWeight="SemiBold">Khóa dùng được ✓</Run> là xong.
+            </TextBlock>
+        </DockPanel>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,8">
+            <Bold>Đã mua khóa ở shop</Bold> (ví dụ ShopAIKey)? Không cần làm 3 bước trên: dán thẳng khóa đã mua vào ô Khóa Gemini rồi bấm Lưu,
+            Subio tự nhận ra. Lưu ý: dùng khóa mua ở shop thì phụ đề sẽ đi qua máy chủ của shop trước khi tới Google.
+        </TextBlock>
+
+        <TextBlock TextWrapping="Wrap" Foreground="DimGray" FontSize="12" Margin="0,4,0,0">
+            Khóa miễn phí: Google giới hạn khoảng 15 lần dịch mỗi phút (Subio tự gộp câu để không vượt) và có thể chậm lúc đông người dùng.
+            Với khóa miễn phí, Google được dùng nội dung gửi lên để cải tiến sản phẩm. Khóa chỉ lưu trên máy này, đã mã hóa.
+        </TextBlock>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Mở trang tạo khóa" Padding="14,5" IsDefault="True" Click="OnOpenPage" />
+            <Button Content="Đóng" Padding="14,5" Margin="8,0,0,0" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

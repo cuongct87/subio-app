@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Công cụ dòng lệnh để kiểm thử thật từng bước (không cần giao diện). Không phát hành cho người dùng. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Subio.Core\Subio.Core.csproj" />
+    <ProjectReference Include="..\..\src\Subio.Windows\Subio.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mốc 2, phép thử C: Whisper chạy bằng card đồ họa qua Vulkan (MIT). Chỉ ở công cụ đo, chưa đưa vào app. -->
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
+    <!-- Đọc % dùng card đồ họa (MIT, của Microsoft). -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{2A7A1EB0-91E0-4F0B-918F-5FCAB4F5D309}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Subio.Core", "src\Subio.Core\Subio.Core.csproj", "{A482A82F-666D-4D21-9274-D9DDA06C7FF0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Subio.App", "src\Subio.App\Subio.App.csproj", "{ECED77A0-C474-4F65-B25C-204F39AAA132}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A10D2347-D856-4E68-8C53-E700DE5D35EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Subio.Tests", "tests\Subio.Tests\Subio.Tests.csproj", "{9A36AD16-6809-4182-B5C7-67280D13FF94}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Subio.Windows", "src\Subio.Windows\Subio.Windows.csproj", "{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{50909626-EAE1-4EE6-A19A-BA1F3C40D036}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Subio.Probe", "tools\Subio.Probe\Subio.Probe.csproj", "{54B4FDD0-7C41-406B-B570-3A2179A17A33}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A482A82F-666D-4D21-9274-D9DDA06C7FF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A482A82F-666D-4D21-9274-D9DDA06C7FF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A482A82F-666D-4D21-9274-D9DDA06C7FF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A482A82F-666D-4D21-9274-D9DDA06C7FF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ECED77A0-C474-4F65-B25C-204F39AAA132}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECED77A0-C474-4F65-B25C-204F39AAA132}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECED77A0-C474-4F65-B25C-204F39AAA132}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECED77A0-C474-4F65-B25C-204F39AAA132}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A36AD16-6809-4182-B5C7-67280D13FF94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A36AD16-6809-4182-B5C7-67280D13FF94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A36AD16-6809-4182-B5C7-67280D13FF94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A36AD16-6809-4182-B5C7-67280D13FF94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{54B4FDD0-7C41-406B-B570-3A2179A17A33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{54B4FDD0-7C41-406B-B570-3A2179A17A33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{54B4FDD0-7C41-406B-B570-3A2179A17A33}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{54B4FDD0-7C41-406B-B570-3A2179A17A33}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A482A82F-666D-4D21-9274-D9DDA06C7FF0} = {2A7A1EB0-91E0-4F0B-918F-5FCAB4F5D309}
+		{ECED77A0-C474-4F65-B25C-204F39AAA132} = {2A7A1EB0-91E0-4F0B-918F-5FCAB4F5D309}
+		{9A36AD16-6809-4182-B5C7-67280D13FF94} = {A10D2347-D856-4E68-8C53-E700DE5D35EE}
+		{CBB8F6A2-536F-4955-91E6-96FB04EBEFF4} = {2A7A1EB0-91E0-4F0B-918F-5FCAB4F5D309}
+		{54B4FDD0-7C41-406B-B570-3A2179A17A33} = {50909626-EAE1-4EE6-A19A-BA1F3C40D036}
+	EndGlobalSection
+EndGlobal

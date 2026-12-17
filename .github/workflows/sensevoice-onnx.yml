@@ -1,0 +1,104 @@
+# Tự chuyển SenseVoice-Small từ TRỌNG SỐ CHÍNH THỨC (iic/SenseVoiceSmall của Alibaba) sang ONNX.
+# Lý do: phần làm rõ giấy phép SenseVoice chỉ áp cho trọng số chính thức, nên Subio tự chuyển
+# thay vì dùng bản chuyển của bên thứ ba. Founder duyệt 20/11/2026.
+name: SenseVoice ONNX (tự chuyển từ trọng số chính thức)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SHERPA_ONNX_COMMIT: b05fb0c214d70233f1d9decb5d519bb3188074c0
+
+jobs:
+  export:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Dọn bớt ổ đĩa của máy GitHub
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Cài công cụ (PyTorch bản CPU, FunASR, SenseVoice)
+        run: |
+          set -ex
+          export PIP_NO_CACHE_DIR=1
+          # SenseVoice yêu cầu torch>=2.12.1: cài bản CPU (nhẹ) trước để pip không kéo bản CUDA nặng
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.12.1" "torchaudio>=2.11.0"
+          cd /tmp
+          git clone --depth 1 https://github.com/alibaba/FunASR.git
+          git clone --depth 1 https://github.com/FunAudioLLM/SenseVoice
+          # Cài các gói còn lại của SenseVoice, bỏ torch (đã có) và gradio/fastapi (giao diện web, không cần)
+          grep -vE "^(torch|torchaudio|gradio|fastapi)" ./SenseVoice/requirements.txt | grep -vE "^#|^$" > /tmp/req.txt
+          cat /tmp/req.txt
+          pip install -r /tmp/req.txt
+          pip install soundfile onnx onnxruntime kaldi-native-fbank librosa
+          python -c "import torch, funasr; print('torch', torch.__version__, 'funasr', funasr.__version__)"
+          df -h /
+
+      - name: Lấy script chuyển đổi của sherpa-onnx (ghim commit)
+        run: |
+          set -ex
+          git clone https://github.com/k2-fsa/sherpa-onnx /tmp/sherpa-onnx
+          git -C /tmp/sherpa-onnx checkout "$SHERPA_ONNX_COMMIT"
+
+      - name: Tải trọng số chính thức và chuyển ONNX
+        working-directory: /tmp/sherpa-onnx/scripts/sense-voice
+        run: |
+          set -ex
+          export PYTHONPATH=/tmp/SenseVoice:$PYTHONPATH
+          # Tải trọng số chính thức từ Hugging Face FunAudioLLM/SenseVoiceSmall (cùng bản iic/SenseVoiceSmall của Alibaba),
+          # vì máy chủ ModelScope ở xa nên tải rất chậm từ GitHub.
+          sed -i 's|model="iic/SenseVoiceSmall", device="cpu"|model="FunAudioLLM/SenseVoiceSmall", hub="hf", device="cpu"|' export-onnx.py
+          # torch mới mặc định dùng bộ xuất "dynamo" (cần onnxscript); script gốc viết cho bộ xuất cũ -> ép dynamo=False
+          sed -i 's|        opset_version=opset_version,|        opset_version=opset_version,\n        dynamo=False,|' export-onnx.py
+          grep -n "from_pretrained" -A2 export-onnx.py
+          grep -n "dynamo" export-onnx.py
+          timeout 25m python3 ./export-onnx.py
+          python3 ./show-info.py
+          ls -lh
+
+      - name: Chạy thử nhanh trên file mẫu tiếng Nhật và Anh
+        working-directory: /tmp/sherpa-onnx/scripts/sense-voice
+        run: |
+          set -ex
+          export PYTHONPATH=/tmp/SenseVoice:$PYTHONPATH
+          for w in ja en; do
+            curl -sSL -o $w.wav https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/test_wavs/$w.wav
+            python3 ./test.py --model model.int8.onnx --tokens ./tokens.txt --wav $w.wav --use-itn 1 --lang $w
+          done
+
+      - name: Ghi nguồn gốc, giấy phép, SHA-256
+        working-directory: /tmp/sherpa-onnx/scripts/sense-voice
+        run: |
+          set -ex
+          mkdir -p /tmp/out
+          cp model.int8.onnx tokens.txt /tmp/out/
+          curl -sSL -o /tmp/out/MODEL_LICENSE-FunASR.txt https://raw.githubusercontent.com/modelscope/FunASR/main/MODEL_LICENSE
+          {
+            echo "Nguồn trọng số: FunAudioLLM/SenseVoiceSmall trên Hugging Face (Alibaba, chính thức) qua FunASR from_pretrained(hub=hf)"
+            echo "Ngày chuyển (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "GitHub run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "sherpa-onnx commit: $SHERPA_ONNX_COMMIT"
+            echo "funasr (pip): $(pip show funasr | grep ^Version)"
+            echo "SenseVoice commit: $(git -C /tmp/SenseVoice rev-parse HEAD)"
+            echo "Bản ghi trọng số đã tải:"
+            find ~/.cache/huggingface ~/.cache/modelscope -maxdepth 8 -type f \( -name "*.pt" -o -name "configuration.json" \) -exec sha256sum {} \; 2>/dev/null || true
+            pip show torch funasr onnx onnxruntime 2>/dev/null | grep -E "^(Name|Version)"
+            echo "Ghi nguồn bắt buộc: SenseVoice-Small – Alibaba FunAudioLLM (FunASR Model License 1.1)"
+          } > /tmp/out/NGUON-GOC.txt
+          cd /tmp/out && sha256sum model.int8.onnx tokens.txt > SHA256SUMS.txt
+          cat NGUON-GOC.txt SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sensevoice-small-onnx-int8
+          path: /tmp/out/
+          retention-days: 90

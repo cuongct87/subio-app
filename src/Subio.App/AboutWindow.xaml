@@ -1,0 +1,31 @@
+<Window x:Class="Subio.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Giới thiệu Subio" Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI" FontSize="14">
+    <StackPanel Margin="20">
+        <TextBlock Text="Subio – Vietsub &amp; dịch trực tiếp" FontSize="18" FontWeight="SemiBold" />
+        <TextBlock Text="Sản phẩm của C87 Studio." Foreground="DimGray" Margin="0,2,0,14" />
+
+        <!-- Ghi nguồn bắt buộc theo điều kiện giấy phép SenseVoice (phan-hoi/2026-11-20-giay-phep-sensevoice.md). Giữ nguyên câu. -->
+        <TextBlock x:Name="SenseVoiceLine" TextWrapping="Wrap" FontWeight="SemiBold" />
+        <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            Nhận dạng giọng nói (dự phòng và các tiếng khác): Whisper (OpenAI, MIT) qua whisper.cpp và Whisper.net (MIT).<LineBreak />
+            Lọc im lặng: Silero VAD (MIT).<LineBreak />
+            Chạy model: ONNX Runtime (Microsoft, MIT), sherpa-onnx (Next-gen Kaldi, Apache 2.0).<LineBreak />
+            Dịch: Google Gemini API, dùng khóa API của chính người dùng.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Foreground="DimGray" Margin="0,12,0,0">
+            Subio không dùng micro: chỉ nghe tiếng của app đang phát video.
+        </TextBlock>
+        <!-- Việc 11 mục 14: mở lại được lời nhắc chỉnh vị trí phụ đề khi xem YouTube. -->
+        <TextBlock TextWrapping="Wrap" Margin="0,12,0,0">
+            <Run FontWeight="SemiBold" Text="Xem YouTube: phụ đề lệch khung video?" />
+            <LineBreak />Bấm Ctrl+Alt+L, kéo phụ đề vào khung video rồi bấm Ctrl+Alt+L lần nữa – Subio sẽ nhớ (riêng cho từng app).
+            Hoặc xem toàn màn hình (phím F) cho vừa nhất. Về vị trí cũ: mục Nâng cao → "Đặt lại vị trí phụ đề".
+            <LineBreak />Ctrl+Alt+S: bật / tắt chế độ tự động.
+        </TextBlock>
+        <Button Content="Đóng" HorizontalAlignment="Right" Padding="20,4" Margin="0,16,0,0" IsCancel="True" IsDefault="True" />
+    </StackPanel>
+</Window>

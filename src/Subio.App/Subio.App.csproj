@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Subio.Core\Subio.Core.csproj" />
+    <ProjectReference Include="..\Subio.Windows\Subio.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Whisper chạy bằng card đồ họa qua Vulkan (MIT). Không có / lỗi thì Whisper.net tự dùng bản CPU. -->
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 04B/GPT-6: server dịch cục bộ (python + CTranslate2/NLLB). Chỉ là script — model nằm ngoài Git. -->
+    <Content Include="local-dich\server.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Việc 11: biểu tượng ở khay hệ thống (NotifyIcon). Không nhập sẵn namespace WinForms để khỏi trùng tên với WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>Subio</AssemblyName>
+  </PropertyGroup>
+
+</Project>

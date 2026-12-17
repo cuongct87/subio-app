@@ -1,0 +1,53 @@
+SUBIO – BẢN DÙNG THỬ ({NGAY}, mã {COMMIT})
+Phụ đề tiếng Việt cho video đang phát trên máy tính.
+
+CẦN CÓ
+- Windows 11 (hoặc Windows 10 bản 20348 trở lên).
+- Mạng Internet ở lần chạy đầu (tải model khoảng 400 MB) và khi dịch.
+- Không cần cài .NET. Thư mục này đã có sẵn mọi thứ, trừ model AI (app tự tải).
+
+CÁC BƯỚC
+1. Giải nén: bấm chuột phải vào file zip → "Extract All" / "Giải nén tất cả" → Extract.
+   (Đừng chạy thẳng trong file zip.)
+2. Lần đầu tiên: bấm đúp "vc_redist.x64.exe" (bộ thư viện miễn phí của Microsoft),
+   tích ô đồng ý → Install → Yes → Close.
+   Nếu nó báo đã có bản này rồi thì bấm Close. Bước này chỉ làm một lần trên mỗi máy.
+3. Mở thư mục "Subio", bấm đúp "Subio.exe".
+4. Nếu Windows hiện "Windows đã bảo vệ máy tính của bạn" (Windows protected your PC):
+   bấm "Thông tin thêm" (More info) → "Vẫn chạy" (Run anyway).
+   Bản dùng thử chưa có chữ ký số nên Windows hỏi như vậy.
+5. Lần đầu bấm Bắt đầu, app tải model nghe (cần mạng, vài phút). Thanh trạng thái hiện phần trăm.
+6. Muốn dịch sang tiếng Việt: dán khóa vào ô "Khóa Gemini" → bấm "Lưu".
+   - Khóa Google miễn phí: bấm "Lấy khóa miễn phí" trong app và làm theo 3 bước.
+   - Hoặc khóa mua ở shop (ví dụ ShopAIKey, dạng sk-...): dán thẳng vào, app tự nhận.
+   Thấy "Khóa dùng được ✓" là xong. Không có khóa thì phụ đề hiện tiếng gốc.
+7. Mở video có tiếng nói (YouTube trên Chrome, phim trong VLC...) và cho chạy.
+   Ô "Tự động" bật sẵn: phụ đề TỰ HIỆN sau vài giây, nằm giữa sát đáy cửa sổ video, không cần bấm gì.
+   Dừng video ~15 giây thì phụ đề tự ẩn; phát lại thì tự hiện. Chuyển sang app khác (ví dụ VLC) thì tự theo.
+   Nhạc, tiếng game, tiếng thông báo thì không hiện phụ đề. Video tiếng Việt thì không dịch (không tốn lượt).
+8. Muốn tự chọn app: bỏ ô "Tự động", bấm "Làm mới danh sách", chọn app đang phát video → bấm "Bắt đầu".
+   Bấm "Mở Subio" trên thanh phụ đề để mở lại cửa sổ chính.
+   Xem lại video đã xem: tiếng Việt hiện ngay đầu câu (khoảng 1 giây sau khi người bắt đầu nói), không tốn lượt dịch.
+9. Đóng cửa sổ Subio thì Subio vẫn chạy nền ở góc phải thanh taskbar (biểu tượng Subio).
+   Bấm chuột phải biểu tượng đó: Mở Subio / Tạm tắt tự động / Thoát.
+
+KIỂU CHỮ PHỤ ĐỀ
+- Mặc định: chữ trắng trơn, nhỏ, không khung – để thấy rõ hoạt cảnh video.
+- Chữ lẫn vào hình (video sáng)? Mục Nâng cao → Kiểu chữ: Chữ viền đen / Nền mờ / Nền đen; Màu: Trắng / Vàng;
+  Cỡ chữ: Nhỏ / Vừa / Lớn. Đổi là thấy ngay.
+
+XEM YOUTUBE: PHỤ ĐỀ LỆCH KHUNG VIDEO?
+- Bấm Ctrl+Alt+L, kéo phụ đề vào khung video rồi bấm Ctrl+Alt+L lần nữa – Subio sẽ nhớ (riêng cho từng app).
+- Hoặc xem toàn màn hình (phím F) cho vừa nhất.
+- Muốn về vị trí cũ: mục Nâng cao → "Đặt lại vị trí phụ đề".
+
+PHÍM TẮT
+- Ctrl + Alt + S: bật / tắt chế độ tự động.
+- Ctrl + Alt + M: đổi kiểu phụ đề (Tiếng Việt / Tiếng gốc / Song ngữ).
+- Ctrl + Alt + L: mở khóa để kéo phụ đề tới chỗ khác, bấm lần nữa để khóa lại.
+
+NẾU CÓ LỖI
+- Bấm đúp Subio.exe mà không thấy gì, hoặc app tắt ngay khi Bắt đầu: làm lại bước 2 (vc_redist.x64.exe).
+- Xóa app: xóa thư mục đã giải nén. Dữ liệu của app (model, khóa đã mã hóa, log)
+  nằm ở %LOCALAPPDATA%\Subio, xóa thư mục đó nếu muốn xóa hết.
+- Khóa của bạn chỉ lưu trên máy này (mã hóa bằng Windows), không gửi cho Subio.
